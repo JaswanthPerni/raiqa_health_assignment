@@ -1,22 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import Counter from './Counter';
+import ListView from './ListView';
+import './App.css'; // You can use this for styling
 
 function App() {
+  const [numberList, setNumberList] = useState([]);
+
+  const addNumberToList = (number) => {
+    // Optional: Prevent duplicates [cite: 15]
+    if (!numberList.includes(number)) {
+      setNumberList([...numberList, number]);
+    }
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Raiqa Health Assignment</h1>
+        <div className="container">
+          <div className="counter-section"> {/* [cite: 22] */}
+            <Counter onAddNumber={addNumberToList} />
+          </div>
+          <div className="list-section"> {/* [cite: 23] */}
+            <ListView numbers={numberList} />
+          </div>
+        </div>
       </header>
     </div>
   );
